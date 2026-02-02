@@ -1,0 +1,33 @@
+import SectionTitle from "../components/SectionTitle";
+import { ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { featuresData } from "../data/features";
+
+export default function FeaturesSection() {
+    return (
+        <div id="features" className="px-4 md:px-16 lg:px-24 xl:px-32">
+            <SectionTitle text1="Features" text2="Why use our generator?" text3="Create stunning thumbnails that get clicks, without the hassle." />
+            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-4 mt-16 px-6">
+                {featuresData.map((feature, index) => (
+                    <motion.div key={index} className={`${index === 1 ? 'p-px rounded-[13px] bg-gradient-to-br from-red-600 to-zinc-800' : ''}`}
+                        initial={{ y: 150, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.15, type: "spring", stiffness: 320, damping: 70, mass: 1 }}
+                    >
+                        <div className="p-6 rounded-xl space-y-4 border border-slate-800 bg-slate-950 max-w-80 w-full h-full">
+                            <img src={feature.icon} alt={feature.title} className="size-10" />
+                            <h3 className="text-base font-medium text-white">
+                                {feature.title}
+                            </h3>
+                            <p className="text-slate-400 text-sm line-clamp-2 pb-4">
+                                {feature.description}
+                            </p>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+            
+        </div>
+    );
+}
